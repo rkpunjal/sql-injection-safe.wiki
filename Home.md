@@ -74,32 +74,32 @@ This could be something like this :
 
 the **getBindExceptionMessage** could look something like this
 
-    `public static final String INVALID_DATA_PROVIDED = "Invalid data provided";`
-    `public static final String ID_WRAPPER = "idWrapper";`
+    public static final String INVALID_DATA_PROVIDED = "Invalid data provided";
+    public static final String ID_WRAPPER = "idWrapper";
 
-    `protected String getBindExceptionMessage(BindException be){`
+    protected String getBindExceptionMessage(BindException be){
 
-        `if(be==null && be.getBindingResult()==null){`
-            `return INVALID_DATA_PROVIDED;`
-        `}`
+        if(be==null && be.getBindingResult()==null){
+            return INVALID_DATA_PROVIDED;
+        }
 
-        `List<ObjectError> errors = be.getBindingResult().getAllErrors();`
+        List<ObjectError> errors = be.getBindingResult().getAllErrors();
 
-        `if(errors==null || errors.isEmpty()){`
-            `return INVALID_DATA_PROVIDED;`
-        `}`
+        if(errors==null || errors.isEmpty()){
+            return INVALID_DATA_PROVIDED;
+        }
 
-        `for(ObjectError objectError : errors){`
-            `if(objectError instanceof FieldError){`
-                `if(ID_WRAPPER.equalsIgnoreCase(objectError.getObjectName())){`
-                    `return "Invalid 'id' specified";`
-                `}`
-            `}`
-        `}`
+        for(ObjectError objectError : errors){
+            if(objectError instanceof FieldError){
+                if(ID_WRAPPER.equalsIgnoreCase(objectError.getObjectName())){
+                    return "Invalid 'id' specified";
+                }
+            }
+        }
 
-        `return INVALID_DATA_PROVIDED;`
+        return INVALID_DATA_PROVIDED;
 
-    `}`
+    }
 
 Refer to these links to understand in detail why you need to create a wrapper class for the parametes.
 - [http://copyrightdev.tumblr.com/post/92560458673/tips-tricks-having-fun-with-spring-validators](http://copyrightdev.tumblr.com/post/92560458673/tips-tricks-having-fun-with-spring-validators)
