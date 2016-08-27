@@ -35,25 +35,25 @@ Hence you have to first create a wrapper class annotate your parameter.
 
 eg:
 
-`public static class IdWrapper{`
-    `private @SQLInjectionSafe String id;`
-    `public String getId() {`
-        `return id;`
-    `}`
-    `public void setId(String id) {`
-        `this.id = id;`
-    `}`
-`}`
+	public static class IdWrapper{
+		private @SQLInjectionSafe String id;
+		public String getId() {
+			return id;
+		}
+		public void setId(String id) {
+			this.id = id;
+		}
+	}
 
 
 Then you can use the wrapper in your controller like this:
 
 
-`@RequestMapping(value = "/getById)`
-`public MyResponseObject getById(`
-        `@Valid @ModelAttribute() IdWrapper idWrapper){`
-`// do your stuff`
-`}`
+	@RequestMapping(value = "/getById)
+	public MyResponseObject getById(
+		@Valid @ModelAttribute() IdWrapper idWrapper){
+			// do your stuff
+	}
 
 
 
@@ -64,12 +64,12 @@ To send a cleaner response, you can create an ExceptionHandler method in the con
 
 This could be something like this :
 
-`@ExceptionHandler(BindException.class)`
-`public @ResponseBody WebResponse handleBindException(BindException be ){`
-    `return new MyResponseObject(false,`
-            `getBindExceptionMessage(be) // custom method to find and send an appropriate response`
-    `);`
-`}`
+	@ExceptionHandler(BindException.class)
+	public @ResponseBody WebResponse handleBindException(BindException be ){
+		return new MyResponseObject(false,
+				getBindExceptionMessage(be) // custom method to find and send an appropriate response
+		);
+	}
 
 
 the **getBindExceptionMessage** could look something like this
