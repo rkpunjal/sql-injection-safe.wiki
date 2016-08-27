@@ -72,9 +72,9 @@ This could be something like this :
 `}`
 
 
-the **getBindExceptionMessage** could look something like this:
+the **getBindExceptionMessage** could look something like this
 
-`    public static final String INVALID_DATA_PROVIDED = "Invalid data provided";`
+    `public static final String INVALID_DATA_PROVIDED = "Invalid data provided";`
     `public static final String ID_WRAPPER = "idWrapper";`
 
     `protected String getBindExceptionMessage(BindException be){`
