@@ -19,7 +19,7 @@ or you can also use the utility method
 `SqlSafeUtil.isSqlInjectionSafe("my-string-value")`
 
 
-For a Detailed Explanation on how this library works, refer to my article here: 
+**For a Detailed Explanation on how this library works, refer to my article here:** 
 [https://dzone.com/articles/custom-annotation-in-java-for-sql-injection-safe-p](https://dzone.com/articles/custom-annotation-in-java-for-sql-injection-safe-p)
 
 It's the same code that has been slightly enhanced and modified so that now you have the annotation directly for your own use.
@@ -109,5 +109,5 @@ Refer to these links to understand in detail why you need to create a wrapper cl
 In case you have questions you can write to me.
 
 
-For a Detailed Explanation on how this library works, refer to my article here: 
+**For a Detailed Explanation on how this library works, refer to my article here: **
 [https://dzone.com/articles/custom-annotation-in-java-for-sql-injection-safe-p](https://dzone.com/articles/custom-annotation-in-java-for-sql-injection-safe-p)
